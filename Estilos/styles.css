@@ -1,0 +1,240 @@
+body {
+    background-color: #f0c20c;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    text-align: center;
+    color: #ffffff;
+    z-index: 10;
+    position: relative;
+}
+
+h1 {
+    font-size: 3.5em;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor principal de cada flor */
+.flower-container {
+    position: absolute;
+    width: 80px;
+    height: 180px;
+    opacity: 0;
+    animation: appear-and-disappear linear infinite;
+    transform-origin: center 70%;
+}
+
+/* Estilo del tallo */
+.stem {
+    position: absolute;
+    width: 8px;
+    height: 120px;
+    background-color: #19dd1f;
+    border-radius: 4px;
+    bottom: 0;
+    left: 36px;
+    z-index: 0;
+}
+
+/* Estilo de la hoja */
+.leaf {
+    position: absolute;
+    width: 40px;
+    height: 25px;
+    background-color: #19dd1f;
+    border-radius: 50% 50% 0 50%;
+    z-index: 1;
+}
+
+.leaf.left {
+    bottom: 80px;
+    left: 15px;
+    transform: rotate(30deg);
+}
+
+.leaf.right {
+    bottom: 60px;
+    left: 40px;
+    transform: rotate(-30deg);
+}
+
+/* Contenedor de la cabeza de la flor (para el centro y los pétalos) */
+.flower-head-group {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+/* Estilo de cada pétalo */
+.petal {
+    position: absolute;
+    width: 30px;
+    height: 25px;
+    background-color: #FFEB3B;
+    border-radius: 50%;
+    z-index: 3;
+    top: 27.5px;
+    left: 25px;
+    transform-origin: center center;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo del centro de la flor (círculo) */
+.flower-center {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #ff9800; /* Color de fondo sólido */
+    border-radius: 50%;
+    top: 25px;
+    left: 25px;
+    z-index: 4;
+    /* La clave: el gradiente radial para rellenar */
+    background-image: radial-gradient(circle at 50% 50%, #ffc400 0%, #ffc400 30%, #ff9800 60%, #8c5a00 100%);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* ANIMACIÓN DE APARECER, CRECER Y DESAPARECER */
+@keyframes appear-and-disappear {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    15% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    85% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+
+body {
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+
+    /* Fondo tipo universo */
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    color: #fff;
+    position: relative;
+}
+
+/* Estrellas estáticas */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+    background-size: contain;
+    animation: moveStars 100s linear infinite;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+body::after {
+    animation-duration: 200s;
+    opacity: 0.3;
+}
+
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100px); }
+}
+
+/* Partículas de polvo de estrella */
+.star-dust {
+    position: absolute;
+    top: -10px;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    box-shadow: 0 0 6px 2px rgba(255, 255, 200, 0.8);
+    animation: fall linear infinite;
+    z-index: 5;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* Nebulosas */
+.nebula {
+    position: absolute;
+    width: 1200px;
+    height: 1200px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(255,0,150,0.4) 0%, transparent 70%);
+    animation: floatNebula 40s ease-in-out infinite alternate;
+    filter: blur(150px);
+    z-index: -1; /* 👈 ahora quedan atrás de las flores */
+}
+
+.nebula.blue {
+    background: radial-gradient(circle at center, rgba(0,150,255,0.4) 0%, transparent 70%);
+    top: -300px;
+    left: -200px;
+    animation-duration: 60s;
+}
+
+.nebula.purple {
+    background: radial-gradient(circle at center, rgba(150,0,255,0.4) 0%, transparent 70%);
+    bottom: -400px;
+    right: -300px;
+    animation-duration: 50s;
+}
+
+.nebula.pink {
+    background: radial-gradient(circle at center, rgba(255,100,200,0.4) 0%, transparent 70%);
+    top: 200px;
+    right: -200px;
+    animation-duration: 70s;
+}
+
+@keyframes floatNebula {
+    from { transform: translateY(0) translateX(0) scale(1); }
+    to { transform: translateY(-100px) translateX(80px) scale(1.2); }
+}
+
+/* Texto */
+.container {
+    text-align: center;
+    color: #ffffff;
+    z-index: 10;
+    position: relative;
+}
+
+/* ---- AQUI SIGUE TU CSS DE LAS FLORES ---- */
+/* (lo mantienes tal cual lo tenías) */
